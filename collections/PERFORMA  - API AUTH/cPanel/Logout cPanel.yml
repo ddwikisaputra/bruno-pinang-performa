@@ -1,0 +1,233 @@
+info:
+  name: Logout cPanel
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base-url-local}}/v/1/partnership/logout-cpanel"
+  headers:
+    - name: Authorization
+      value: Bearer  UmF5YVBpUGVyVG9wtk8o1SSk1hE/WSuYFvw534hbCZvkdag47tCflEvcHfvengKDrcxYUDSGIq8PPMmEWK3kOvJSwN/tj4OUr2t/k90b8qv+og64Lar6SjkvGFwaf0uYGwl9XCoVPbL9TxqNl5rgoQg7bymmU2c25GqMjyo=
+      disabled: true
+  body:
+    type: form-urlencoded
+    data:
+      - name: personalNumber
+        value: UmF5YVBpUGVyVG9w9FR0lGb8VK7gUqsp1jlIvH+AWfAvrA==
+        description: encode AES
+      - name: loginTicket
+        value: UmF5YVBpUGVyVG9wtRU11Sy0SA/iM4cbxPLVJaegal6Z
+        description: encode AES
+  auth:
+    type: bearer
+    token: UmF5YVBpUGVyVG9wtk8o1SSk1hE/WSuYFvw534hbCZvkdag47tCflEnZHfnfngKDrcxYUDSGIq8PPMmEWK3kOvJSwN/tj4OUr2t/k90b8K7+oA+4Lar6SjkvGFwaf0uYGwl9XCoVPbL9TxqNl5/bjEkqv/JZoe1bL8DJ/6w=
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: 200 - Success
+    request:
+      url: http://localhost:4004/v/1/partnership/logout-cpanel
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer  UmF5YVBpUGVyVG9wtk8o1SSk1hE/WSuYFvw534hbCZvkdag47tCflEvcHfvengKDrcxYUDSGIq8PPMmEWK3kOvJSwN/tj4OUr2t/k90b8qv+og64Lar6SjkvGFwaf0uYGwl9XCoVPbL9TxqNl5rgoQg7bymmU2c25GqMjyo=
+          disabled: true
+      body:
+        type: form-urlencoded
+        data:
+          - name: personalNumber
+            value: UmF5YVBpUGVyVG9w9FR0lGb8VK7gUqsp1jlIvH+AWfAvrA==
+            description: encode AES
+          - name: loginTicket
+            value: UmF5YVBpUGVyVG9wtRU11Sy0SA/iM4cbxPLVJaegal6Z
+            description: encode AES
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: cache-control
+          value: none
+        - name: content-security-policy
+          value: script-src 'self' pinang-performa.bankraya.co.id
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: permissions-policy
+          value: geolocation=()
+        - name: referrer-policy
+          value: no-referrer
+        - name: strict-transport-security
+          value: max-age=16070400; includeSubDomains
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: date
+          value: Tue, 01 Dec 2026 05:20:10 GMT
+        - name: content-length
+          value: "42"
+      body:
+        type: json
+        data: |-
+          {
+            "message": "Berhasil Logout",
+            "status": 200
+          }
+  - name: 401 - Unauthorized
+    request:
+      url: http://localhost:4004/v/1/partnership/logout-cpanel
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer  UmF5YVBpUGVyVG9wtk8o1SSk1hE/WSuYFvw534hbCZvkdag47tCflEvcHfvengKDrcxYUDSGIq8PPMmEWK3kOvJSwN/tj4OUr2t/k90b8qv+og64Lar6SjkvGFwaf0uYGwl9XCoVPbL9TxqNl5rgoQg7bymmU2c25GqMjyo=
+          disabled: true
+      body:
+        type: form-urlencoded
+        data:
+          - name: personalNumber
+            value: UmF5YVBpUGVyVG9w9FR0lGb8VK7gUqsp1jlIvH+AWfAvrA==
+            description: encode AES
+          - name: loginTicket
+            value: UmF5YVBpUGVyVG9wtRU11Sy0SA/iM4cbxPLVJaegal6Z
+            description: encode AES
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: cache-control
+          value: none
+        - name: content-security-policy
+          value: script-src 'self' pinang-performa.bankraya.co.id
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: permissions-policy
+          value: geolocation=()
+        - name: referrer-policy
+          value: no-referrer
+        - name: strict-transport-security
+          value: max-age=16070400; includeSubDomains
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: date
+          value: Tue, 01 Dec 2026 05:20:46 GMT
+        - name: content-length
+          value: "41"
+      body:
+        type: json
+        data: |-
+          {
+            "message": "Token Expired.",
+            "status": 401
+          }
+  - name: 500 - Error General
+    request:
+      url: http://localhost:4004/v/1/partnership/logout-cpanel
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer  UmF5YVBpUGVyVG9wtk8o1SSk1hE/WSuYFvw534hbCZvkdag47tCflEvcHfvengKDrcxYUDSGIq8PPMmEWK3kOvJSwN/tj4OUr2t/k90b8qv+og64Lar6SjkvGFwaf0uYGwl9XCoVPbL9TxqNl5rgoQg7bymmU2c25GqMjyo=
+          disabled: true
+      body:
+        type: form-urlencoded
+        data:
+          - name: personalNumber
+            value: UmF5YVBpUGVyVG9w9FR0lGb8VK7gUqsp1jlIvH+AWfAvrA==
+            description: encode AES
+          - name: loginTicket
+            value: UmF5YVBpUGVyVG9wtRU11Sy0SA/iM4cbxPLVJaegal6Z
+            description: encode AES
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: cache-control
+          value: none
+        - name: content-security-policy
+          value: script-src 'self' pinang-performa.bankraya.co.id
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: permissions-policy
+          value: geolocation=()
+        - name: referrer-policy
+          value: no-referrer
+        - name: strict-transport-security
+          value: max-age=16070400; includeSubDomains
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: date
+          value: Tue, 01 Dec 2026 05:21:52 GMT
+        - name: content-length
+          value: "97"
+      body:
+        type: json
+        data: |-
+          {
+            "message": "Maaf, Server sedang dalam perbaikan. Silahkan coba beberapa saat lagi.",
+            "status": 500
+          }
+  - name: 403 - Forbidden Access
+    request:
+      url: http://localhost:4004/v/1/partnership/logout-cpanel
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer  UmF5YVBpUGVyVG9wtk8o1SSk1hE/WSuYFvw534hbCZvkdag47tCflEvcHfvengKDrcxYUDSGIq8PPMmEWK3kOvJSwN/tj4OUr2t/k90b8qv+og64Lar6SjkvGFwaf0uYGwl9XCoVPbL9TxqNl5rgoQg7bymmU2c25GqMjyo=
+          disabled: true
+      body:
+        type: form-urlencoded
+        data:
+          - name: personalNumber
+            value: UmF5YVBpUGVyVG9w9FR0lGb8VK7gUqsp1jlIvH+AWfAvrA==
+            description: encode AES
+          - name: loginTicket
+            value: UmF5YVBpUGVyVG9wtRU11Sy0SA/iM4cbxPLVJaegal6Z
+            description: encode AES
+    response:
+      status: 403
+      statusText: Forbidden
+      headers:
+        - name: cache-control
+          value: none
+        - name: content-security-policy
+          value: script-src 'self' pinang-performa.bankraya.co.id
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: permissions-policy
+          value: geolocation=()
+        - name: referrer-policy
+          value: no-referrer
+        - name: strict-transport-security
+          value: max-age=16070400; includeSubDomains
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: date
+          value: Tue, 01 Dec 2026 05:23:16 GMT
+        - name: content-length
+          value: "59"
+      body:
+        type: json
+        data: |-
+          {
+            "message": "Maaf, Anda tidak memiliki akses.",
+            "status": 403
+          }
