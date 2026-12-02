@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/digiagri/mail/service"
+  url: "{{base-url-dev}}/api/digiagri/mail/service"
   body:
     type: form-urlencoded
     data:
@@ -14,9 +14,9 @@ http:
       - name: emailType
         value: PIKRO
       - name: emailAddress
-        value: firmansyah720.fs@gmail.com
+        value: d.dwikisaputra@gmail.com
       - name: emailUsername
-        value: Rizki Firmansyah
+        value: Dwiki Saputra
       - name: emailSubject
         value: Test
       - name: emailContentTitle
@@ -32,6 +32,7 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true
 
 examples:
   - name: Success Response
