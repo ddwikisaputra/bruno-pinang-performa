@@ -1,0 +1,98 @@
+info:
+  name: Logout SSO
+  type: http
+  seq: 15
+
+http:
+  method: post
+  url: "{{base-url-dev}}/api/digiagri/logoutsso"
+  headers:
+    - name: content-type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "userid": "999911=",
+        "loginTicket": "xxxxxx"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: success
+    request:
+      url: "{{base-url-dev}}/api/digiagri/logoutsso"
+      method: post
+      headers:
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "userid": "999911",
+            "loginTicket": "xxxxxx"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: server
+          value: nginx
+        - name: date
+          value: Wed, 25 Nov 2026 06:41:50 GMT
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: content-length
+          value: "56"
+        - name: via
+          value: 1.1 google
+      body:
+        type: json
+        data: |-
+          {
+            "statusCode": "1",
+            "statusDescription": "Logout Berhasil"
+          }
+  - name: error
+    request:
+      url: "{{base-url-dev}}/api/digiagri/logoutsso"
+      method: post
+      headers:
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "userid": "999911=",
+            "loginTicket": "xxxxxx"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: server
+          value: nginx
+        - name: date
+          value: Wed, 25 Nov 2026 06:42:18 GMT
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: content-length
+          value: "62"
+        - name: via
+          value: 1.1 google
+      body:
+        type: json
+        data: |-
+          {
+            "statusCode": "99",
+            "statusDescription": "User tidak ditemukan"
+          }

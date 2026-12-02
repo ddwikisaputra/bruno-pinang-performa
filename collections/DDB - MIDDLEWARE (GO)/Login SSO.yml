@@ -1,0 +1,112 @@
+info:
+  name: Login SSO
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{base-url-dev}}/api/digiagri/loginsso"
+  headers:
+    - name: content-type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "userid": "999921s",
+        "password": "MA==",
+        "ip_address": "127.0.0.1"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+examples:
+  - name: success
+    request:
+      url: "{{base-url-dev}}/api/digiagri/loginsso"
+      method: POST
+      headers:
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "userid": "999921",
+            "password": "MA==",
+            "ip_address": "127.0.0.1"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: server
+          value: nginx
+        - name: date
+          value: Wed, 25 Nov 2026 06:41:44 GMT
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: content-length
+          value: "282"
+        - name: via
+          value: 1.1 google
+      body:
+        type: json
+        data: |-
+          {
+            "statusCode": "00",
+            "statusDescription": "Sukses",
+            "data": {
+              "userId": "999921",
+              "userName": "Dummy ADK Warung Jati",
+              "branchCode": "0020",
+              "orgId": "114",
+              "organization": "Community Branch Warung Jati",
+              "jabatan": "Pelaksana Operasional Kredit",
+              "loginTicket": "xxxxx",
+              "accessLevel": "20",
+              "foto": ""
+            }
+          }
+  - name: error
+    request:
+      url: "{{base-url-dev}}/api/digiagri/loginsso"
+      method: POST
+      headers:
+        - name: content-type
+          value: application/json
+      body:
+        type: json
+        data: |-
+          {
+            "userid": "999921s",
+            "password": "MA==",
+            "ip_address": "127.0.0.1"
+          }
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: server
+          value: nginx
+        - name: date
+          value: Wed, 25 Nov 2026 06:42:29 GMT
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: content-length
+          value: "78"
+        - name: via
+          value: 1.1 google
+      body:
+        type: json
+        data: |-
+          {
+            "statusCode": "99",
+            "statusDescription": "User ID & Password is not valid"
+          }
