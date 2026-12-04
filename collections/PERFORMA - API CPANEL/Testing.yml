@@ -1,0 +1,16 @@
+info:
+  name: Testing
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: http://localhost:7007/v/1/testing
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

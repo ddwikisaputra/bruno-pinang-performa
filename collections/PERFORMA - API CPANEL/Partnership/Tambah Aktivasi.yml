@@ -1,0 +1,37 @@
+info:
+  name: Tambah Aktivasi
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://localhost:7007/v/1/partnership/tambah-aktivasi
+  body:
+    type: form-urlencoded
+    data:
+      - name: userId
+        value: UmF5YVBpUGVyVG9w9FR0lGb8VK7gUqsp1jlIvH+AWfAvrA==
+      - name: productType
+        value: MF
+      - name: picAccountOfficer
+        value: UmF5YVBpUGVyVG9w/l96mGT0lE1rLmaCHO471slW51UfXKrGcvtBk9pizow=
+      - name: pksNumber
+        value: UmF5YVBpUGVyVG9wlTsEgGX/l0hTaGyszmJZ3wBthxc7fTA=
+      - name: pksExpired
+        value: 2027-01-01
+      - name: name
+        value: PT ARIF WIJAYA
+      - name: picPartnerMobileNumber
+        value: UmF5YVBpUGVyVG9w/VV/n2X8lEZqKW+Jczzg7dPx+tquxRT2pR3EhQ==
+      - name: picPartnerEmail
+        value: UmF5YVBpUGVyVG9wrB8kyzKs0Bw6cCjTRr9yjvoKScu/NLZq1YyFsyDZXNRP/BZgNkydEnIy
+  auth:
+    type: bearer
+    token: UmF5YVBpUGVyVG9wtk8o1SSk1hE/WSuYFvw534hbCZvkdag97tGUlErYHfrYngKDrcxYUDSGIq8PPMmEWK3kOvJSwN/tj4OUr25/ktgb86/+owi4Lar6SjkvGFwaf0uYGwl9XCoVPbL9TxqNl+Ha+EndEUKTZKJYOh/S4Xw=
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
