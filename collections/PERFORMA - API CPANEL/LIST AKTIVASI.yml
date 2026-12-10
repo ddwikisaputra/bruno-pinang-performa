@@ -1,0 +1,481 @@
+info:
+  name: LIST AKTIVASI
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{base-url-local}}/v/1/partnership/list-aktivasi"
+  body:
+    type: form-urlencoded
+    data:
+      - name: userId
+        value: UmF5YVBpUGVyVG9w9FR0lGb8VK7gUqsp1jlIvH+AWfAvrA==
+        description: personal number | MANDATORY | STRING | BASE64(AES) | Min Max 6 Digit
+      - name: startIndex
+        value: ""
+        description: offset data | OPTIONAL | INT | Default 0
+        disabled: true
+      - name: recordCount
+        value: a
+        description: limit data | OPTINAL | INT | Default 10
+        disabled: true
+      - name: filterText
+        value: ""
+        description: untuk fungsi serach | OPTINAL | STRING | Default ““
+        disabled: true
+      - name: sortBy
+        value: babi
+        description: untuk fungsi sort | OPTINAL | STRING | Default updated_at desc | Hanya boleh [name asc, name desc, pks_number asc, pks_number desc, pic_name asc, pic_name desc, status asc, status dec]
+        disabled: true
+  auth:
+    type: bearer
+    token: UmF5YVBpUGVyVG9wtk8o1SSk1hE/WSuYFvw534hbCZvkdak57tCYlEvcHf7cngKDrcxYUDSGIq8PPMmEWK3kOvJSwN/tj4OUrmp/k9wb8qv+pwy4Lar6SjkvGFwaf0uYGwl9XCoVPbL9TxqNl42+hJX3DGUtUK/Jk4Jo40o=
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+examples:
+  - name: Error - Empty Token
+    request:
+      url: "{{base-url-local}}/v/1/partnership/list-aktivasi"
+      method: POST
+      body:
+        type: form-urlencoded
+        data:
+          - name: userId
+            value: UmF5YVBpUGVyVG9w9FR0lGb8VK7gUqsp1jlIvH+AWfAvrA==
+            description: personal number | MANDATORY | STRING | BASE64(AES) | Min Max 6 Digit
+          - name: startIndex
+            value: QURJLTg0
+            description: offset data | OPTIONAL | INT | Default 0
+            disabled: true
+          - name: recordCount
+            value: ""
+            description: limit data | OPTINAL | INT | Default 10
+            disabled: true
+          - name: filterText
+            value: ""
+            description: untuk fungsi serach | OPTINAL | STRING | Default ““
+            disabled: true
+          - name: sortBy
+            value: ""
+            description: untuk fungsi sort | OPTINAL | STRING | Default updated_at desc | Hanya boleh [name asc, name desc, pks_number asc, pks_number desc, pic_name asc, pic_name desc, status asc, status dec]
+            disabled: true
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: cache-control
+          value: none
+        - name: content-security-policy
+          value: script-src 'self' pinang-performa.bankraya.co.id
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: permissions-policy
+          value: geolocation=()
+        - name: referrer-policy
+          value: no-referrer
+        - name: strict-transport-security
+          value: max-age=16070400; includeSubDomains
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: date
+          value: Fri, 04 Dec 2026 09:25:42 GMT
+        - name: content-length
+          value: "54"
+      body:
+        type: json
+        data: |-
+          {
+            "message": "Parameter token is empty.",
+            "status": "401"
+          }
+  - name: Error - Token Expired
+    request:
+      url: "{{base-url-local}}/v/1/partnership/list-aktivasi"
+      method: POST
+      body:
+        type: form-urlencoded
+        data:
+          - name: userId
+            value: UmF5YVBpUGVyVG9w9FR0lGb8VK7gUqsp1jlIvH+AWfAvrA==
+            description: personal number | MANDATORY | STRING | BASE64(AES) | Min Max 6 Digit
+          - name: startIndex
+            value: QURJLTg0
+            description: offset data | OPTIONAL | INT | Default 0
+            disabled: true
+          - name: recordCount
+            value: ""
+            description: limit data | OPTINAL | INT | Default 10
+            disabled: true
+          - name: filterText
+            value: ""
+            description: untuk fungsi serach | OPTINAL | STRING | Default ““
+            disabled: true
+          - name: sortBy
+            value: ""
+            description: untuk fungsi sort | OPTINAL | STRING | Default updated_at desc | Hanya boleh [name asc, name desc, pks_number asc, pks_number desc, pic_name asc, pic_name desc, status asc, status dec]
+            disabled: true
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: cache-control
+          value: none
+        - name: content-security-policy
+          value: script-src 'self' pinang-performa.bankraya.co.id
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: permissions-policy
+          value: geolocation=()
+        - name: referrer-policy
+          value: no-referrer
+        - name: strict-transport-security
+          value: max-age=16070400; includeSubDomains
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: date
+          value: Fri, 04 Dec 2026 09:27:14 GMT
+        - name: content-length
+          value: "43"
+      body:
+        type: json
+        data: |-
+          {
+            "message": "Token Expired.",
+            "status": "401"
+          }
+  - name: Error - Empty Parameter
+    request:
+      url: "{{base-url-local}}/v/1/partnership/list-aktivasi"
+      method: POST
+      body:
+        type: form-urlencoded
+        data:
+          - name: userId
+            value: ""
+            description: personal number | MANDATORY | STRING | BASE64(AES) | Min Max 6 Digit
+          - name: startIndex
+            value: QURJLTg0
+            description: offset data | OPTIONAL | INT | Default 0
+            disabled: true
+          - name: recordCount
+            value: ""
+            description: limit data | OPTINAL | INT | Default 10
+            disabled: true
+          - name: filterText
+            value: ""
+            description: untuk fungsi serach | OPTINAL | STRING | Default ““
+            disabled: true
+          - name: sortBy
+            value: ""
+            description: untuk fungsi sort | OPTINAL | STRING | Default updated_at desc | Hanya boleh [name asc, name desc, pks_number asc, pks_number desc, pic_name asc, pic_name desc, status asc, status dec]
+            disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: cache-control
+          value: none
+        - name: content-security-policy
+          value: script-src 'self' pinang-performa.bankraya.co.id
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: permissions-policy
+          value: geolocation=()
+        - name: referrer-policy
+          value: no-referrer
+        - name: strict-transport-security
+          value: max-age=16070400; includeSubDomains
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: date
+          value: Fri, 04 Dec 2026 09:59:44 GMT
+        - name: content-length
+          value: "63"
+      body:
+        type: json
+        data: |-
+          {
+            "data": "",
+            "message": "User Id tidak boleh kosong",
+            "status": 400
+          }
+  - name: Error - No Access
+    request:
+      url: "{{base-url-local}}/v/1/partnership/list-aktivasi"
+      method: POST
+      body:
+        type: form-urlencoded
+        data:
+          - name: userId
+            value: UmF5YVBpUGVyVG9w9FR0lGb8VK7gUqsp1jlIvH+AWfAvrA==
+            description: personal number | MANDATORY | STRING | BASE64(AES) | Min Max 6 Digit
+          - name: startIndex
+            value: QURJLTg0
+            description: offset data | OPTIONAL | INT | Default 0
+            disabled: true
+          - name: recordCount
+            value: ""
+            description: limit data | OPTINAL | INT | Default 10
+            disabled: true
+          - name: filterText
+            value: ""
+            description: untuk fungsi serach | OPTINAL | STRING | Default ““
+            disabled: true
+          - name: sortBy
+            value: ""
+            description: untuk fungsi sort | OPTINAL | STRING | Default updated_at desc | Hanya boleh [name asc, name desc, pks_number asc, pks_number desc, pic_name asc, pic_name desc, status asc, status dec]
+            disabled: true
+    response:
+      status: 403
+      statusText: Forbidden
+      headers:
+        - name: cache-control
+          value: none
+        - name: content-security-policy
+          value: script-src 'self' pinang-performa.bankraya.co.id
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: permissions-policy
+          value: geolocation=()
+        - name: referrer-policy
+          value: no-referrer
+        - name: strict-transport-security
+          value: max-age=16070400; includeSubDomains
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: date
+          value: Thu, 10 Dec 2026 04:23:39 GMT
+        - name: content-length
+          value: "59"
+      body:
+        type: json
+        data: |-
+          {
+            "message": "Maaf, Anda tidak memiliki akses.",
+            "status": 403
+          }
+  - name: Error - Parameter Validation
+    request:
+      url: "{{base-url-local}}/v/1/partnership/list-aktivasi"
+      method: POST
+      body:
+        type: form-urlencoded
+        data:
+          - name: userId
+            value: UmF5YVBpUGVyVG9w9FR0lGb8VK7gUqsp1jlIvH+AWfAvrA==
+            description: personal number | MANDATORY | STRING | BASE64(AES) | Min Max 6 Digit
+          - name: startIndex
+            value: QURJLTg0
+            description: offset data | OPTIONAL | INT | Default 0
+            disabled: true
+          - name: recordCount
+            value: ""
+            description: limit data | OPTINAL | INT | Default 10
+            disabled: true
+          - name: filterText
+            value: ""
+            description: untuk fungsi serach | OPTINAL | STRING | Default ““
+            disabled: true
+          - name: sortBy
+            value: babi
+            description: untuk fungsi sort | OPTINAL | STRING | Default updated_at desc | Hanya boleh [name asc, name desc, pks_number asc, pks_number desc, pic_name asc, pic_name desc, status asc, status dec]
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: cache-control
+          value: none
+        - name: content-security-policy
+          value: script-src 'self' pinang-performa.bankraya.co.id
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: permissions-policy
+          value: geolocation=()
+        - name: referrer-policy
+          value: no-referrer
+        - name: strict-transport-security
+          value: max-age=16070400; includeSubDomains
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: date
+          value: Thu, 10 Dec 2026 05:56:03 GMT
+        - name: content-length
+          value: "183"
+      body:
+        type: json
+        data: |-
+          {
+            "data": "",
+            "message": "Sort By harus salah satu dari: 'name asc' 'name desc' 'pks_number asc' 'pks_number desc' 'pic_name asc' 'pic_name desc' 'status asc' 'status desc'",
+            "status": 400
+          }
+  - name: Success - List Kosong
+    request:
+      url: "{{base-url-local}}/v/1/partnership/list-aktivasi"
+      method: POST
+      body:
+        type: form-urlencoded
+        data:
+          - name: userId
+            value: UmF5YVBpUGVyVG9w9FR0lGb8VK7gUqsp1jlIvH+AWfAvrA==
+            description: personal number | MANDATORY | STRING | BASE64(AES) | Min Max 6 Digit
+          - name: startIndex
+            value: ""
+            description: offset data | OPTIONAL | INT | Default 0
+            disabled: true
+          - name: recordCount
+            value: a
+            description: limit data | OPTINAL | INT | Default 10
+            disabled: true
+          - name: filterText
+            value: ""
+            description: untuk fungsi serach | OPTINAL | STRING | Default ““
+            disabled: true
+          - name: sortBy
+            value: babi
+            description: untuk fungsi sort | OPTINAL | STRING | Default updated_at desc | Hanya boleh [name asc, name desc, pks_number asc, pks_number desc, pic_name asc, pic_name desc, status asc, status dec]
+            disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: cache-control
+          value: none
+        - name: content-security-policy
+          value: script-src 'self' pinang-performa.bankraya.co.id
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: permissions-policy
+          value: geolocation=()
+        - name: referrer-policy
+          value: no-referrer
+        - name: strict-transport-security
+          value: max-age=16070400; includeSubDomains
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: date
+          value: Thu, 10 Dec 2026 06:07:21 GMT
+        - name: content-length
+          value: "54"
+      body:
+        type: json
+        data: |-
+          {
+            "data": [],
+            "message": "Data list kosong.",
+            "status": 200
+          }
+  - name: Success - List Tersedia
+    request:
+      url: "{{base-url-local}}/v/1/partnership/list-aktivasi"
+      method: POST
+      body:
+        type: form-urlencoded
+        data:
+          - name: userId
+            value: UmF5YVBpUGVyVG9w9FR0lGb8VK7gUqsp1jlIvH+AWfAvrA==
+            description: personal number | MANDATORY | STRING | BASE64(AES) | Min Max 6 Digit
+          - name: startIndex
+            value: ""
+            description: offset data | OPTIONAL | INT | Default 0
+            disabled: true
+          - name: recordCount
+            value: a
+            description: limit data | OPTINAL | INT | Default 10
+            disabled: true
+          - name: filterText
+            value: ""
+            description: untuk fungsi serach | OPTINAL | STRING | Default ““
+            disabled: true
+          - name: sortBy
+            value: babi
+            description: untuk fungsi sort | OPTINAL | STRING | Default updated_at desc | Hanya boleh [name asc, name desc, pks_number asc, pks_number desc, pic_name asc, pic_name desc, status asc, status dec]
+            disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: cache-control
+          value: none
+        - name: content-security-policy
+          value: script-src 'self' pinang-performa.bankraya.co.id
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: permissions-policy
+          value: geolocation=()
+        - name: referrer-policy
+          value: no-referrer
+        - name: strict-transport-security
+          value: max-age=16070400; includeSubDomains
+        - name: x-content-type-options
+          value: nosniff
+        - name: x-frame-options
+          value: SAMEORIGIN
+        - name: x-permitted-cross-domain-policies
+          value: none
+        - name: date
+          value: Thu, 10 Dec 2026 06:22:44 GMT
+        - name: content-length
+          value: "161"
+      body:
+        type: json
+        data: |-
+          {
+            "data": [
+              {
+                "id": 1,
+                "name": "Majoo",
+                "pksNumber": "YYY-001",
+                "picMobileNumber": "081234567891",
+                "status": 1,
+                "statusText": ""
+              }
+            ],
+            "message": "Data list tersedia.",
+            "status": 200
+          }
+
+docs: |-
+  AUTH
+  ----
+  Bearer Token => Partnership Token
+
+  HEADER
+  ------
+  Api-Key => [MANDATORY] FORMAT (APIKEY -> BASE64)
+
+  PARAMETER
+  ---------
+  nomorIdentitas => Nomor Identitas User [MANDATORY] [BASE64]
+  kodePartnership => Kode Partnership [MANDATORY] [BASE64]
