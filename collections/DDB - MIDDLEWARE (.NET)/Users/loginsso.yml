@@ -5,14 +5,14 @@ info:
 
 http:
   method: POST
-  url: "{{base_url_dev}}/api/digiagri/loginsso"
+  url: "{{base_url_dev_new}}/api/digiagri/loginsso"
   body:
     type: form-urlencoded
     data:
       - name: userid
-        value: "000585"
+        value: "999921"
       - name: password
-        value: bXVzbXVz
+        value: MA==
         description: encode base64
       - name: ip_address
         value: 127.0.0.1
@@ -23,6 +23,7 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true
 
 examples:
   - name: success
