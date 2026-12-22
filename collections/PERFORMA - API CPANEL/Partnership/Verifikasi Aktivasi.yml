@@ -1,0 +1,43 @@
+info:
+  name: Verifikasi Aktivasi
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://localhost:7007/v/1/partnership/verifikasi-aktivasi
+  body:
+    type: form-urlencoded
+    data:
+      - name: picPartnerMobileNumber
+        value: UmF5YVBpUGVyVG9w/VV/n2X8lEZvK2mPF0wYzqfMGdkCCK7t9kcXxg==
+      - name: picPartnerEmail
+        value: UmF5YVBpUGVyVG9wrB8kyzKs0Bw6cCjTRr9yjvoKScu/NLZq1YyFsyDZXNRP/BZgNkydEnIy
+      - name: name
+        value: UmF5YVBpUGVyVG9wnTlt7AaE4lQMURX7dZ9nmyE4Z81F7o4f3+tohhF0
+      - name: kodeOTP
+        value: "10939"
+      - name: masaAktifPks
+        value: 2027-01-31
+      - name: alamatPerusahaan
+        value: Jl. Gotot Subroto Menara Brilian
+      - name: nomorIzinUsaha
+        value: "292819229"
+      - name: masaAktifUsaha
+        value: 2026-12-24
+      - name: namaPIC
+        value: Arif Wijaya
+      - name: password
+        value: UmF5YVBpUGVyVG9wvS0+3iP91jBfMhmR5S09dw1WqI9Ublay
+      - name: konfirmasiPassword
+        value: UmF5YVBpUGVyVG9wvS0+3iP91jBfMhmR5S09dw1WqI9Ublay
+  auth:
+    type: bearer
+    token: activationPartnershipToken:UmF5YVBpUGVyVG9wtk8jzDmohk55SAuabYxCqZo6beCXAdkrlsPcxxi4Rria21fG0pEJG3SGdOIJJ86jSu6qcKEKhYCq38jY3z1Gw4ZN7Pyr/hy/P+2pGVlsRgoBaVynPQ82Cm1iceamGFmN0DqRxcF/5NBSSIvW3ZqqKQGFKenDLAEiev7Javi0Txc=
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
